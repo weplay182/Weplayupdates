@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>We Play Coin Shop - Premium Voucher Portal</title>
+    <style>
+        :root {
+            --dark-bg: #0a0b0d;
+            --panel-bg: #12141c;
+            --accent-gold: #ffb703;
+            --accent-green: #02c39a;
+            --text-main: #ffffff;
+            --text-muted: #8e94a5;
+            --border-color: #242936;
+            --neon-glow: 0 0 15px rgba(255, 183, 3, 0.2);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 480px;
+            min-height: 100vh;
+            background-color: var(--panel-bg);
+            border-left: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+            position: relative;
+            box-sizing: border-box;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .screen {
+            display: none;
+            width: 100%;
+            animation: fadeIn 0.4s ease-out forwards;
+            flex-grow: 1;
+        }
+
+        .screen.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- WELCOME SCREEN --- */
+        .welcome-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            flex-grow: 1;
+            padding: 40px 10px;
+        }
+
+        .badge-premium {
+            background: linear-gradient(135deg, #ffb703, #e09f00);
+            color: black;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 20px;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            box-shadow: 0 0 15px rgba(255, 183, 3, 0.3);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .main-logo-area {
+            font-size: 64px;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 0 10px rgba(255,183,3,0.3));
+        }
+
+        .welcome-title {
+            font-size: 32px;
+            font-weight: 800;
+            margin: 0 0 10px 0;
+            background: linear-gradient(135deg, #ffffff 30%, #a4b3d6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .welcome-subtitle {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin: 0 0 40px 0;
+            line-height: 1.5;
+        }
+
+        /* --- UI ELEMENTS --- */
+        .btn-premium {
+            background: linear-gradient(135deg, var(--accent-gold), #e09f00);
+            color: #000000;
+            border: none;
+            padding: 16px 32px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            box-sizing: border-box;
+            transition: var(--transition);
+            box-shadow: var(--neon-glow);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 183, 3, 0.4);
+        }
+
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 20px;
+        }
+
+        .header-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin: 0;
+        }
+
+        .btn-icon {
+            background: #1c1f2f;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .btn-icon:hover {
+            background: #242936;
+            border-color: var(--accent-gold);
+        }
+
+        /* --- ID SECTION & VERIFICATION --- */
+        .id-input-card {
+            background: #181a26;
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 25px;
+        }
+
+        .input-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+            display: block;
+        }
+
+        .input-field {
+            width: 100%;
+            background: #0f111a;
+            border: 1px solid var(--border-color);
+            padding: 14px;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            box-sizing: border-box;
+            margin-bottom: 12px;
+            transition: var(--transition);
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: var(--neon-glow);
+        }
+
+        .btn-verify {
+            background: #242936;
+            border: 1px solid #3a4154;
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: var(--transition);
+        }
+
+        .btn-verify:hover {
+            background: #2d3345;
+            border-color: var(--text-muted);
+        }
+
+        .verification-display {
+            display: none;
+            background: rgba(2, 195, 154, 0.1);
+            border: 1px solid var(--accent-green);
+            padding: 12px;
+            border-radius: 10px;
+            margin-top: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent-green);
+            text-align: center;
+        }
+
+        /* --- COIN PACKS --- */
+        .packs-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            padding-bottom: 30px;
+        }
+
+        .pack-card {
+            background: #181a26;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .pack-card:hover {
+            border-color: rgba(255, 183, 3, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .coin-image-placeholder {
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, rgba(255,183,3,0.2) 0%, transparent 70%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .pack-title {
+            font-size: 20px;
+            font-weight: 800;
+            margin: 0 0 4px 0;
+            color: var(--text-main);
+        }
+
+        .pack-price {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--accent-gold);
+            margin-bottom: 14px;
+        }
+
+        .btn-buy-pack {
+            background: #1c1f2f;
+            border: 1px solid #2d3345;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            transition: var(--transition);
+        }
+
+        .pack-card:hover .btn-buy-pack {
+            background: var(--accent-gold);
+            color: #000;
+            border-color: var(--accent-gold);
+        }
+
+        /* --- PAYMENT SCREEN --- */
+        .summary-card {
+            background: #181a26;
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        .summary-row:last-child { margin-bottom: 0; }
+        .summary-label { color: var(--text-muted); }
+        .summary-val { font-weight: 600; color: var(--text-main); }
+
+        .card-selector {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .card-option {
+            background: #0f111a;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .card-option.selected {
+            border-color: var(--accent-gold);
+            background: rgba(255, 183, 3, 0.04);
+        }
+
+        .card-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card-icon {
+            font-size: 24px;
+        }
+
+        .card-name {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .card-balance {
+            font-family: monospace;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--accent-green);
+        }
+
+        /* --- PROCESSING SCREEN --- */
+        .loader-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex-grow: 1;
+            padding: 40px 0;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 183, 3, 0.1);
+            border-radius: 50%;
+            border-top-color: var(--accent-gold);
+            animation: spin 1s linear infinite;
+            margin-bottom: 30px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .status-step {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-step.active {
+            color: var(--text-main);
+        }
+
+        .status-step.done {
+            color: var(--accent-green);
+        }
+
+        /* --- SUCCESS SCREEN --- */
+        .success-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding-top: 20px;
+        }
+
+        .success-icon {
+            font-size: 54px;
+            color: var(--accent-green);
+            margin-bottom: 15px;
+            filter: drop-shadow(0 0 10px rgba(2, 195, 154, 0.3));
+        }
+
+        .whatsapp-btn {
+            background-color: #25d366;
+            color: white;
+            padding: 14px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 25px;
+            width: 100%;
+            box-sizing: border-box;
+            transition: var(--transition);
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #20ba5a;
+            transform: translateY(-1px);
+        }
+
+        /* --- SETTINGS MODAL --- */
+        .modal-overlay {
+            display: none;
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #1c1f2f;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 20px;
+            width: 100%;
+            box-sizing: border-box;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+
+    <div id="screen-welcome" class="screen active">
+        <div class="welcome-wrapper">
+            <div class="badge-premium">Premium Verified Hub</div>
+            <div class="main-logo-area">🪙</div>
+            <h1 class="welcome-title">We Play Coin Store</h1>
+            <p class="welcome-subtitle">Instant and highly optimized premium game voucher delivery pathways.</p>
+            <button class="btn-premium" onclick="navigateTo('screen-shop')">Get Started</button>
+        </div>
+    </div>
+
+    <div id="screen-shop" class="screen">
+        <div class="header-nav">
+            <h2 class="header-title">We Play Coin Shop</h2>
+            <button class="btn-icon" onclick="openSettings()">⚙️</button>
+        </div>
+
+        <div class="id-input-card">
+            <label class="input-label">We Play ID Number</label>
+            <input type="text" id="weplay-id" class="input-field" placeholder="Enter target ID account number...">
+            <button class="btn-verify" onclick="verifyId()">Verify ID</button>
+            <div id="verify-badge" class="verification-display"></div>
+        </div>
+
+        <div class="packs-grid">
+            <!-- 10K Coins Pack -->
+            <div class="pack-card">
+                <div class="coin-image-placeholder">🪙</div>
+                <h3 class="pack-title">10K Coins</h3>
+                <div class="pack-price">$35</div>
+                <button class="btn-buy-pack" onclick="selectPack('10K Coins', 35)">Buy Now</button>
+            </div>
+            
+            <!-- 20K Coins Pack -->
+            <div class="pack-card">
+                <div class="coin-image-placeholder">🪙</div>
+                <h3 class="pack-title">20K Coins</h3>
+                <div class="pack-price">$68</div>
+                <button class="btn-buy-pack" onclick="selectPack('20K Coins', 68)">Buy Now</button>
+            </div>
+
+            <!-- 30K Coins Pack -->
+            <div class="pack-card">
+                <div class="coin-image-placeholder">🪙</div>
+                <h3 class="pack-title">30K Coins</h3>
+                <div class="pack-price">$100</div>
+                <button class="btn-buy-pack" onclick="selectPack('30K Coins', 100)">Buy Now</button>
+            </div>
+
+            <!-- 50K Coins Red Packet -->
+            <div class="pack-card">
+                <div class="coin-image-placeholder">🧧</div>
+                <h3 class="pack-title">50K Red Packet</h3>
+                <div class="pack-price">$165</div>
+                <button class="btn-buy-pack" onclick="selectPack('50K Red Packet', 165)">Buy Now</button>
+            </div>
+
+            <!-- 60K Coins Pack -->
+            <div class="pack-card">
+                <div class="coin-image-placeholder">🪙</div>
+                <h3 class="pack-title">60K Coins</h3>
+                <div class="pack-price">$200</div>
+                <button class="btn-buy-pack" onclick="selectPack('60K Coins', 200)">Buy Now</button>
+            </div>
+
+            <!-- 100K Coins Pack -->
+            <div class="pack-card">
+                <div class="coin-image-placeholder">🪙</div>
+                <h3 class="pack-title">100K Coins</h3>
+                <div class="pack-price">$320</div>
+                <button class="btn-buy-pack" onclick="selectPack('100K Coins', 320)">Buy Now</button>
+            </div>
+
+            <!-- 200K Coins Pack -->
+            <div class="pack-card">
+                <div class="coin-image-placeholder">🪙</div>
+                <h3 class="pack-title">200K Coins</h3>
+                <div class="pack-price">$640</div>
+                <button class="btn-buy-pack" onclick="selectPack('200K Coins', 640)">Buy Now</button>
+            </div>
+
+            <!-- 400K Coins Pack -->
+            <div class="pack-card">
+                <div class="coin-image-placeholder">🪙</div>
+                <h3 class="pack-title">400K Coins</h3>
+                <div class="pack-price">$1280</div>
+                <button class="btn-buy-pack" onclick="selectPack('400K Coins', 1280)">Buy Now</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="screen-payment" class="screen">
+        <div class="header-nav">
+            <h2 class="header-title">Secure Payment Gateway</h2>
+            <button class="btn-icon" onclick="navigateTo('screen-shop')">◀</button>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-row"><span class="summary-label">Username:</span><span class="summary-val" id="summary-username">-</span></div>
+            <div class="summary-row"><span class="summary-label">We Play ID:</span><span class="summary-val" id="summary-id">-</span></div>
+            <div class="summary-row"><span class="summary-label">Selected Pack:</span><span class="summary-val" id="summary-pack">-</span></div>
+            <div class="summary-row" style="margin-top:8px; border-top:1px dashed var(--border-color); padding-top:8px;"><span class="summary-label" style="color:var(--accent-gold); font-weight:700;">Total Cost:</span><span class="summary-val" id="summary-price" style="color:var(--accent-gold); font-weight:700;">$0</span></div>
+        </div>
+
+        <label class="input-label" style="margin-bottom:12px;">Choose Verified Funding Balance</label>
+        <div class="card-selector">
+            <div class="card-option selected" onclick="pickCard(this, 'Visa')">
+                <div class="card-meta"><span class="card-icon">💳</span><span class="card-name">Visa Account Balance</span></div>
+                <div class="card-balance">$25.40</div>
+            </div>
+            <div class="card-option" onclick="pickCard(this, 'Mastercard')">
+                <div class="card-meta"><span class="card-icon">💳</span><span class="card-name">Mastercard Link</span></div>
+                <div class="card-balance">$142.15</div>
+            </div>
+            <div class="card-option" onclick="pickCard(this, 'Amex')">
+                <div class="card-meta"><span class="card-icon">💳</span><span class="card-name">Express Digital Wallet</span></div>
+                <div class="card-balance">$8.50</div>
+            </div>
+        </div>
+
+        <button class="btn-premium" onclick="processPayment()">Confirm & Pay</button>
+    </div>
+
+    <div id="screen-processing" class="screen">
+        <div class="loader-wrapper">
+            <div class="spinner"></div>
+            <div style="width:100%; max-width:280px;">
+                <div id="step-1" class="status-step active">⏳ Processing Secure Payment...</div>
+                <div id="step-2" class="status-step">🔒 Checking We Play ID Status...</div>
+                <div id="step-3" class="status-step">⚡ Routing Coins Over Secure Pipeline...</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="screen-success" class="screen">
+        <div class="success-wrapper">
+            <div class="success-icon">✔️</div>
+            <h2 class="welcome-title" style="font-size:24px; color:var(--accent-green); -webkit-text-fill-color:unset;">Coins Sent Successfully</h2>
+            <p class="welcome-subtitle" style="margin-bottom:20px;">Your transaction processed securely. Coins are being pushed to your account layer.</p>
+
+            <div class="summary-card" style="width:100%; text-align:left; box-sizing:border-box;">
+                <div class="summary-row"><span class="summary-label">User ID:</span><span class="summary-val" id="final-id">-</span></div>
+                <div class="summary-row"><span class="summary-label">Username:</span><span class="summary-val" id="final-username">-</span></div>
+                <div class="summary-row"><span class="summary-label">Coin Pack:</span><span class="summary-val" id="final-pack">-</span></div>
+                <div class="summary-row"><span class="summary-label">Paid Amount:</span><span class="summary-val" id="final-price" style="color:var(--accent-gold);">-</span></div>
+                <div class="summary-row"><span class="summary-label">Arrival Time:</span><span class="summary-val" style="color:var(--accent-green);">5 Minutes</span></div>
+            </div>
+
+            <a href="https://wa.me/923483271228" target="_blank" class="whatsapp-btn">
+                <span>💬 WhatsApp Support Only</span>
+            </a>
+        </div>
+    </div>
+
+    <div id="settings-modal" class="modal-overlay">
+        <div class="modal-content">
+            <label class="input-label">Set Global We Play Username</label>
+            <input type="text" id="setting-username" class="input-field" placeholder="Enter structural profile username...">
+            <button class="btn-premium" style="padding:12px;" onclick="saveSettings()">Save Configuration</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    let configState = {
+        username: localStorage.getItem('wp_username') || "PremiumUser",
+        selectedPack: "",
+        selectedPrice: 0,
+        currentId: ""
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('setting-username').value = configState.username;
+    });
+
+    function navigateTo(screenId) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(screenId).classList.add('active');
+    }
+
+    function openSettings() {
+        document.getElementById('settings-modal').classList.add('active');
+    }
+
+    function saveSettings() {
+        const val = document.getElementById('setting-username').value.trim();
+        if(val) {
+            configState.username = val;
+            localStorage.setItem('wp_username', val);
+        }
+        document.getElementById('settings-modal').classList.remove('active');
+        verifyId();
+    }
+
+    function verifyId() {
+        const idVal = document.getElementById('weplay-id').value.trim();
+        const badge = document.getElementById('verify-badge');
+        if(!idVal) {
+            badge.style.display = 'block';
+            badge.style.borderColor = '#c62828';
+            badge.style.color = '#c62828';
+            badge.style.background = 'rgba(198,40,40,0.1)';
+            badge.innerText = 'Please enter a valid ID first';
+            return;
+        }
+        configState.currentId = idVal;
+        badge.style.display = 'block';
+        badge.style.borderColor = 'var(--accent-green)';
+        badge.style.color = 'var(--accent-green)';
+        badge.style.background = 'rgba(2,195,154,0.1)';
+        badge.innerText = `Verified: ${configState.username} (ID: ${idVal})`;
+    }
+
+    function selectPack(packName, price) {
+        const idVal = document.getElementById('weplay-id').value.trim();
+        if(!idVal) {
+            alert('Please fill out and verify your We Play ID number field before initiating trades.');
+            return;
+        }
+        configState.currentId = idVal;
+        configState.selectedPack = packName;
+        configState.selectedPrice = price;
+
+        document.getElementById('summary-username').innerText = configState.username;
+        document.getElementById('summary-id').innerText = configState.currentId;
+        document.getElementById('summary-pack').innerText = configState.selectedPack;
+        document.getElementById('summary-price').innerText = `$${configState.selectedPrice}`;
+
+        navigateTo('screen-payment');
+    }
+
+    function pickCard(element, type) {
+        document.querySelectorAll('.card-option').forEach(c => c.classList.remove('selected'));
+        element.classList.add('selected');
+    }
+
+    function processPayment() {
+        navigateTo('screen-processing');
+        
+        setTimeout(() => {
+            document.getElementById('step-1').className = "status-step done";
+            document.getElementById('step-2').className = "status-step active";
+        }, 1500);
+
+        setTimeout(() => {
+            document.getElementById('step-2').className = "status-step done";
+            document.getElementById('step-3').className = "status-step active";
+        }, 3000);
+
+        setTimeout(() => {
+            document.getElementById('final-id').innerText = configState.currentId;
+            document.getElementById('final-username').innerText = configState.username;
+            document.getElementById('final-pack').innerText = configState.selectedPack;
+            document.getElementById('final-price').innerText = `$${configState.selectedPrice}`;
+            
+            navigateTo('screen-success');
+        }, 4800);
+    }
+</script>
+
+</body>
+</html>
